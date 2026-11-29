@@ -31,6 +31,7 @@
   "scripts": {
     "build": "tsc && tsc -p tsconfig.app.json && vite build && node scripts/copy-site-docs.mjs",
     "test": "vitest run tests",
+    "test:notices": "node --test scripts/third-party-notices.selftest.mjs scripts/third-party-notices.rebuild.selftest.mjs",
     "mcp": "node dist/mcp/server.js",
     "eval": "tsx eval/run.ts",
     "check": "npm run build && npm test",

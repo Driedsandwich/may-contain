@@ -1393,6 +1393,9 @@ export default function App() {
             <a href="./card-review.md" target="_blank" rel="noreferrer">
               Translation review notes ↗
             </a>
+            <a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">
+              Third-party notices
+            </a>
           </div>
         </footer>
       </main>
