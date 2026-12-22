@@ -24,6 +24,8 @@ export class RateGate {
 }
 const gates = { product: new RateGate(4_100), search: new RateGate(6_100) };
 let cooldownUntil = 0;
+const MAX_WAIT_MS = 60_000; // a caller waits this long at most; a longer cooldown is reported instead
+const MAX_COOLDOWN_MS = 86_400_000;
 export interface OffOptions { userAgent?: string; fetch?: typeof fetch; timeoutMs?: number }
 export class OffClient {
   private readonly fetcher: typeof fetch; private readonly userAgent: string;
@@ -35,6 +37,7 @@ export class OffClient {
   private async get(path: string, params: URLSearchParams, kind: keyof typeof gates): Promise<unknown> {
     do {
       const delay = cooldownUntil - Date.now();
+      if (delay > MAX_WAIT_MS) throw new OffError('Open Food Facts asked for a pause. Try again later.', 429, delay);
       if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
       await gates[kind].wait();
     } while (Date.now() < cooldownUntil);
@@ -48,7 +51,7 @@ export class OffClient {
     if (!response.ok) {
       const raw = response.headers.get('retry-after');
       const delay = raw === null ? 60_000 : /^\d+$/.test(raw) ? Number(raw) * 1000 : Math.max(0, Date.parse(raw) - Date.now());
-      const retryAfterMs = Number.isFinite(delay) ? delay : 60_000;
+      const retryAfterMs = Number.isFinite(delay) ? Math.min(delay, MAX_COOLDOWN_MS) : 60_000;
       if (response.status === 429 || response.status === 503) cooldownUntil = Math.max(cooldownUntil, Date.now() + retryAfterMs);
       throw new OffError(`Open Food Facts returned HTTP ${response.status}.`, response.status, retryAfterMs);
     }
