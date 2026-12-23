@@ -44,7 +44,7 @@ function latest(re: RegExp, s: string) { return [...s.matchAll(re)].at(-1); }
 // ("えんどう豆、乳成分" -> "えんどう豆乳成分", "乳、酸化防止剤" -> "乳酸化防止剤"), so only wordings that
 // clearly read as a whole word are skipped; a line break or space before more letters is not clear. Anything else stays reported: a needless alert is better than a miss.
 const wordEnd = String.raw` ?(?:$|[^\p{L}\p{M}\p{Cf}\s])`;
-const otherWord = new RegExp(String.raw`^乳(?:鉢|児|幼児|化(?:${wordEnd}|安定|油脂|液|[剤剂劑])|酸(?:${wordEnd}|菌${wordEnd}|球菌|桿菌|杆菌|発酵|カルシウム|ナトリウム|カリウム|鉄|塩|(?:ca|na|k)(?![a-z])|[钙鈣钠鈉钾鉀锌鋅]))`, 'u');
+const otherWord = new RegExp(String.raw`^乳(?:鉢|幼?児(?:用|向け)|化(?:${wordEnd}|安定|油脂|液|[剤剂劑])|酸(?:${wordEnd}|菌${wordEnd}|球菌|桿菌|杆菌|発酵|カルシウム|ナトリウム|カリウム|鉄|塩|(?:ca|na|k)(?![a-z])|[钙鈣钠鈉钾鉀锌鋅]))`, 'u');
 const soyMilkBefore = /(?:(?:^|[^\p{L}\p{M}\p{Cf}\s]) ?|調製|調整)豆$/u;
 const soyMilkAfter = new RegExp(String.raw`^乳(?:${wordEnd}|飲料|入り|[をのとや])`, 'u');
 function notMilk(text: string, start: number) {
@@ -104,9 +104,9 @@ export function checkIngredients(input: string, registered: readonly AllergenId[
           ...(c.cautionStart === undefined ? {} : { caution: { start: starts[c.cautionStart], end: ends[c.clauseEnd - 1], text: input.slice(starts[c.cautionStart], ends[c.clauseEnd - 1]) } }) });
       }
     }
-    // Prefer the longest evidence at each overlapping position per allergen.
+    // Prefer the longest evidence at each overlapping position per allergen, but never drop a stronger status.
     candidates.sort((a,b) => a.start - b.start || b.end - a.end);
-    const matches = candidates.filter((m,i) => !candidates.slice(0,i).some(p => p.start <= m.start && p.end >= m.end));
+    const matches = candidates.filter((m,i) => !candidates.slice(0,i).some(p => p.start <= m.start && p.end >= m.end && (p.status === 'contains' || m.status !== 'contains')));
     return { allergen, status: statusOf(matches), matches };
   });
   return { status: statusOf(results.flatMap(r => r.matches)), results, notice: SAFETY_NOTICE,

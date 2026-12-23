@@ -26,6 +26,15 @@ describe('a negative statement ends with its line',()=> {
   ] as const)('keeps a wrapped negative together: %j / %s',(text,id)=>expect(status(text,id)).toBe('not_found'));
   it('keeps a precaution across wrapped lines',()=>expect(status('May contain peanuts\nmilk','milk')).toBe('may_contain'));
 });
+describe('a longer precaution match does not weaken a contained one',()=> {
+  it.each([
+    ['May contain nuts (without milk)\nCereals containing gluten','gluten'],
+    ['Puede contener frutos secos (sin huevo)\nCereales que contienen gluten','gluten'],
+    ['Puede contener frutos secos (sin huevo)\nIngredientes de leche','milk'],
+    ['Può contenere frutta a guscio (senza uova)\ningredienti del latte','milk'],
+    ['同一ラインで製造（未使用 卵） Cereals containing gluten','gluten'],
+  ] as const)('%j / %s',(text,id)=>expect(status(text,id)).toBe('contains'));
+});
 describe('soy milk and infants are not dairy',()=> {
   it.each(['原材料: 豆乳','調製豆乳、砂糖','無調整豆乳','乳児用','乳幼児向け'])('%s',text=>expect(status(text,'milk')).toBe('not_found'));
   it.each(['豆乳、乳','豆乳、牛乳','豆乳クリーム','大豆乳成分を含む','小豆乳糖','乳成分','脱脂粉乳'])('still reports %s',text=>expect(status(text,'milk')).toBe('contains'));
@@ -45,6 +54,7 @@ describe('a lost separator does not hide milk',()=> {
   ])('still not milk: %s',text=>expect(status(text,'milk')).toBe('not_found'));
   it.each(['保存料未使用\n乳成分','保存料未使用、乳成分','保存料未使用 牛乳'])('after a note about something else: %s',text=>expect(status(text,'milk')).toBe('contains'));
   it.each(['未使用: 乳、卵','未使用：乳','乳未使用','乳・卵未使用'])('still negative: %s',text=>expect(status(text,'milk')).toBe('not_found'));
+  it.each(['（一部に乳幼児の手の届かない所に保管）','（一部に乳児の手の届かない所に保管）','砂糖、乳\n幼児の手の届かない所に保管'])('before a storage note: %s',text=>expect(status(text,'milk')).toBe('contains'));
   it.each([['메밀','not_found'],['메밀밀','contains'],['메밀, 밀','contains']] as const)('buckwheat next to wheat: %s',(text,expected)=>expect(status(text,'wheat')).toBe(expected));
 });
 describe('a very long Retry-After',()=> {
