@@ -40,6 +40,17 @@ function boundary(text: string, start: number, end: number, term: string) {
     !(latinWord(term.at(-1)!) && latinWord(text[end] ?? ''));
 }
 function latest(re: RegExp, s: string) { return [...s.matchAll(re)].at(-1); }
+// 乳 inside another word is not evidence of milk. OCR can drop the separator between two ingredients
+// ("えんどう豆、乳成分" -> "えんどう豆乳成分", "乳、酸化防止剤" -> "乳酸化防止剤"), so only wordings that
+// read as a whole word are skipped. Anything else stays reported: a needless alert is better than a miss.
+const wordEnd = String.raw`(?:$|[^\p{L}\p{M}])`;
+const otherWord = new RegExp(String.raw`^乳(?:鉢|児|幼児|化(?:${wordEnd}|安定|油脂|液|[剤剂劑])|酸(?:${wordEnd}|菌(?!飲料|饮料)|球菌|桿菌|杆菌|発酵|カルシウム|ナトリウム|カリウム|鉄|塩|(?:ca|na|k)(?![a-z])|[钙鈣钠鈉钾鉀锌鋅]))`, 'u');
+const soyMilkBefore = /(?:^|[^\p{L}\p{M}]|調製|調整)豆$/u;
+const soyMilkAfter = new RegExp(String.raw`^乳(?:${wordEnd}|飲料|入り|[をのとや])`, 'u');
+function notMilk(text: string, start: number) {
+  const rest = text.slice(start, start + 8);
+  return otherWord.test(rest) || soyMilkBefore.test(text.slice(Math.max(0, start - 4), start)) && soyMilkAfter.test(rest);
+}
 const lineContinues = /(?:[,、・:：-]|\b(?:and|or|et|ou|und|oder|y|e))\s*$/u;
 const lineResumes = /^\s*(?:[,、・]|(?:and|or|et|ou|und|oder|y|e)\b|を含|不使用|未使用|なし)/u;
 /** Line breaks that end a negative statement. A break inside a wrapped list ("milk,\nwheat") does not. */
@@ -86,10 +97,7 @@ export function checkIngredients(input: string, registered: readonly AllergenId[
         if (!boundary(text, start, end, token)) continue;
         // Korean buckwheat 메밀 contains the wheat syllable 밀; it is a distinct food.
         if ((allergen === 'wheat' || allergen === 'gluten') && token === '밀' && text[start - 1] === '메') continue;
-        // These strings are not evidence of milk merely because they contain 乳.
-        if (allergen === 'milk' && token === '乳' && /^(?:乳化|乳酸|乳鉢|乳児|乳幼児)/u.test(text.slice(start))) continue;
-        // Soy milk. After 大豆 or 小豆 the separator may be lost in OCR ("大豆乳成分"), so those stay reported.
-        if (allergen === 'milk' && token.startsWith('乳') && text[start - 1] === '豆' && !/[大小]/u.test(text[start - 2] ?? '')) continue;
+        if (allergen === 'milk' && token === '乳' && notMilk(text, start)) continue;
         const c = classify(text, start, end, breaks); if (c.negated) continue;
         const originalStart = starts[start], originalEnd = ends[end - 1];
         candidates.push({ allergen, status: c.cautionStart === undefined ? 'contains' : 'may_contain', start: originalStart, end: originalEnd, text: input.slice(originalStart, originalEnd), term: term.text, source: term.source,

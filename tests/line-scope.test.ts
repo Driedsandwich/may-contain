@@ -30,6 +30,20 @@ describe('soy milk and infants are not dairy',()=> {
   it.each(['原材料: 豆乳','調製豆乳、砂糖','無調整豆乳','乳児用','乳幼児向け'])('%s',text=>expect(status(text,'milk')).toBe('not_found'));
   it.each(['豆乳、乳','豆乳、牛乳','豆乳クリーム','大豆乳成分を含む','小豆乳糖','乳成分','脱脂粉乳'])('still reports %s',text=>expect(status(text,'milk')).toBe('contains'));
 });
+describe('a lost separator does not hide milk',()=> {
+  it.each([
+    'えんどう豆乳成分','いんげん豆乳糖','枝豆乳糖','大豆乳成分','小豆乳糖',
+    'えんどう豆乳たんぱく','えんどう豆乳粉','えんどう豆乳清','えんどう豆乳脂肪','えんどう豆乳製品',
+    'えんどう豆乳、砂糖','枝豆乳、砂糖','そら豆乳','大豆乳、砂糖','小豆乳',
+    '豆乳成分','豆乳糖','豆乳製品','豆乳たんぱく','豆乳脂肪','有機豆乳','黒豆乳',
+  ])('after a bean: %s',text=>expect(status(text,'milk')).toBe('contains'));
+  it.each(['小麦粉、乳酸化防止剤','乳酸味料','乳化学調味料','砂糖、乳酸性リン酸塩','乳酸菌飲料'])('before an additive: %s',text=>expect(status(text,'milk')).toBe('contains'));
+  it.each([
+    '豆乳','豆乳、砂糖','豆乳（大豆）','成分無調整豆乳','砂糖・豆乳・食塩','豆乳\n砂糖','豆乳飲料','豆乳を使用','豆乳入り','豆乳 50%',
+    '乳化剤（大豆由来）','乳化安定剤','乳化油脂','乳酸','乳酸、食塩','乳酸Ca','乳酸ナトリウム','乳酸カルシウム','乳酸菌','乳酸菌末','乳酸発酵','乳酸钙','乳酸菌（殺菌）',
+  ])('still not milk: %s',text=>expect(status(text,'milk')).toBe('not_found'));
+  it.each([['메밀','not_found'],['메밀밀','contains'],['메밀, 밀','contains']] as const)('buckwheat next to wheat: %s',(text,expected)=>expect(status(text,'wheat')).toBe(expected));
+});
 describe('a very long Retry-After',()=> {
   afterEach(()=>vi.useRealTimers());
   it.each(['99999999','999999999999','3600'])('rejects later calls at once instead of hanging: %s',async seconds=> {
