@@ -36,12 +36,15 @@ describe('a lost separator does not hide milk',()=> {
     'えんどう豆乳たんぱく','えんどう豆乳粉','えんどう豆乳清','えんどう豆乳脂肪','えんどう豆乳製品',
     'えんどう豆乳、砂糖','枝豆乳、砂糖','そら豆乳','大豆乳、砂糖','小豆乳',
     '豆乳成分','豆乳糖','豆乳製品','豆乳たんぱく','豆乳脂肪','有機豆乳','黒豆乳',
+    'えんどう 豆乳','えんどう\n豆乳','豆乳\n成分',
   ])('after a bean: %s',text=>expect(status(text,'milk')).toBe('contains'));
-  it.each(['小麦粉、乳酸化防止剤','乳酸味料','乳化学調味料','砂糖、乳酸性リン酸塩','乳酸菌飲料'])('before an additive: %s',text=>expect(status(text,'milk')).toBe('contains'));
+  it.each(['小麦粉、乳酸化防止剤','乳酸味料','乳化学調味料','砂糖、乳酸性リン酸塩','乳酸菌飲料','乳酸\n化防止剤','乳酸　化防止剤','乳酸\u200b化防止剤','乳化\n学調味料','乳酸菌\n飲料','乳酸菌末飲料'])('before an additive: %s',text=>expect(status(text,'milk')).toBe('contains'));
   it.each([
-    '豆乳','豆乳、砂糖','豆乳（大豆）','成分無調整豆乳','砂糖・豆乳・食塩','豆乳\n砂糖','豆乳飲料','豆乳を使用','豆乳入り','豆乳 50%',
-    '乳化剤（大豆由来）','乳化安定剤','乳化油脂','乳酸','乳酸、食塩','乳酸Ca','乳酸ナトリウム','乳酸カルシウム','乳酸菌','乳酸菌末','乳酸発酵','乳酸钙','乳酸菌（殺菌）',
+    '豆乳','豆乳、砂糖','豆乳（大豆）','成分無調整豆乳','砂糖・豆乳・食塩','豆乳飲料','豆乳を使用','豆乳入り','豆乳 50%','豆乳 、砂糖','原材料名 : 豆乳',
+    '乳化剤（大豆由来）','乳化安定剤','乳化油脂','乳酸','乳酸、食塩','乳酸Ca','乳酸ナトリウム','乳酸カルシウム','乳酸菌','乳酸発酵','乳酸钙','乳酸菌（殺菌）',
   ])('still not milk: %s',text=>expect(status(text,'milk')).toBe('not_found'));
+  it.each(['保存料未使用\n乳成分','保存料未使用、乳成分','保存料未使用 牛乳'])('after a note about something else: %s',text=>expect(status(text,'milk')).toBe('contains'));
+  it.each(['未使用: 乳、卵','未使用：乳','乳未使用','乳・卵未使用'])('still negative: %s',text=>expect(status(text,'milk')).toBe('not_found'));
   it.each([['메밀','not_found'],['메밀밀','contains'],['메밀, 밀','contains']] as const)('buckwheat next to wheat: %s',(text,expected)=>expect(status(text,'wheat')).toBe(expected));
 });
 describe('a very long Retry-After',()=> {

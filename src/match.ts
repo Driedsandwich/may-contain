@@ -31,7 +31,7 @@ const fold = (s: string) => normalizeWithOffsets(s).text;
 const compiled = lexicon.map(a => ({ id: a.id, terms: a.terms.map(term => ({ term, text: fold(term.text) })) }));
 // A bounded rule grammar, not general-purpose natural language understanding.
 const precaution = /\b(?:may\s+contain|traces?\s+of|(?:produced|manufactured|made|processed)\s+in\s+(?:a\s+)?(?:facility|factory)|(?:made|produced|manufactured)\s+on\s+shared\s+equipment|peut\s+contenir|traces?\s+(?:de|d')|kann\s+(?:spuren|enthalten)|spuren\s+von|puede\s+contener|trazas\s+de|puo\s+contenere|tracce\s+di)\b|同じ工場|同一(?:の)?(?:工場|ライン)|本品製造工場|可能含有|可能含|可能包含|같은\s*(?:공장|시설)|혼입될\s*수/gu;
-const negation = /\b(?:free\s+from|free\s+of|without|does\s+not\s+contain|contains\s+no|sans|ohne|sin|senza)\b|不含|未使用/gu;
+const negation = /\b(?:free\s+from|free\s+of|without|does\s+not\s+contain|contains\s+no|sans|ohne|sin|senza)\b|不含|未使用\s*:/gu;
 const positive = /\b(?:ingredients?|contains?|contient|zutaten|enth[aä]lt|ingredienti|ingredientes|contiene|but|mais|aber)\s*:?|原材料(?:名)?\s*[:：]|ただし/gu;
 const latinWord = (s: string) => /[\p{Script=Latin}\p{N}]/u.test(s);
 function boundary(text: string, start: number, end: number, term: string) {
@@ -42,10 +42,10 @@ function boundary(text: string, start: number, end: number, term: string) {
 function latest(re: RegExp, s: string) { return [...s.matchAll(re)].at(-1); }
 // 乳 inside another word is not evidence of milk. OCR can drop the separator between two ingredients
 // ("えんどう豆、乳成分" -> "えんどう豆乳成分", "乳、酸化防止剤" -> "乳酸化防止剤"), so only wordings that
-// read as a whole word are skipped. Anything else stays reported: a needless alert is better than a miss.
-const wordEnd = String.raw`(?:$|[^\p{L}\p{M}])`;
-const otherWord = new RegExp(String.raw`^乳(?:鉢|児|幼児|化(?:${wordEnd}|安定|油脂|液|[剤剂劑])|酸(?:${wordEnd}|菌(?!飲料|饮料)|球菌|桿菌|杆菌|発酵|カルシウム|ナトリウム|カリウム|鉄|塩|(?:ca|na|k)(?![a-z])|[钙鈣钠鈉钾鉀锌鋅]))`, 'u');
-const soyMilkBefore = /(?:^|[^\p{L}\p{M}]|調製|調整)豆$/u;
+// clearly read as a whole word are skipped; a line break or space before more letters is not clear. Anything else stays reported: a needless alert is better than a miss.
+const wordEnd = String.raw` ?(?:$|[^\p{L}\p{M}\p{Cf}\s])`;
+const otherWord = new RegExp(String.raw`^乳(?:鉢|児|幼児|化(?:${wordEnd}|安定|油脂|液|[剤剂劑])|酸(?:${wordEnd}|菌${wordEnd}|球菌|桿菌|杆菌|発酵|カルシウム|ナトリウム|カリウム|鉄|塩|(?:ca|na|k)(?![a-z])|[钙鈣钠鈉钾鉀锌鋅]))`, 'u');
+const soyMilkBefore = /(?:(?:^|[^\p{L}\p{M}\p{Cf}\s]) ?|調製|調整)豆$/u;
 const soyMilkAfter = new RegExp(String.raw`^乳(?:${wordEnd}|飲料|入り|[をのとや])`, 'u');
 function notMilk(text: string, start: number) {
   const rest = text.slice(start, start + 8);
