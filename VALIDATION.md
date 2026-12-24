@@ -27,7 +27,7 @@ Date: 2026-11-09. Runtime used: Node.js 26.13.0. Supported package engine: Node.
 
 ## Existing core evidence (retained, not rerun for this UI task)
 
-- Lexicon audit: 1,561 OFF term records matched frozen source lines and SHA-256 hashes; 12 additional official/Wikidata records were manually checked. All 20 targets have terms in all 8 languages.
+- Lexicon audit: 1,570 OFF term records matched frozen source lines and SHA-256 hashes; 27 additional official/Wikidata records were manually checked. All 20 targets have terms in all 8 languages.
 - Existing evaluation: 90 unique products, 7 languages, 12 real search requests including retries. See `eval/RESULTS.md`. Chinese acquisition failed with HTTP 503 on both attempts. Product-level temporary files were removed by the original run.
 - Previous HTTP CORS probes returned GET 200 and OPTIONS 204 allowing `x-user-agent`. The new browser integration also exercises the actual native fetch call.
 

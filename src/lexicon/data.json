@@ -1352,6 +1352,13 @@
         "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L26864",
         "sourceEntry": "barley malt extract",
         "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "こむぎ",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "こむぎ",
+        "license": "official terminology (facts)"
       }
     ],
     "regulations": {
@@ -1811,6 +1818,34 @@
         "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L92153",
         "sourceEntry": "lobster",
         "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "海老",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "海老",
+        "license": "official terminology (facts)"
+      },
+      {
+        "text": "蟹",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "蟹",
+        "license": "official terminology (facts)"
+      },
+      {
+        "text": "上海がに",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "上海がに",
+        "license": "official terminology (facts)"
+      },
+      {
+        "text": "マツバガニ",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "マツバガニ",
+        "license": "official terminology (facts)"
       }
     ],
     "regulations": {
@@ -3471,6 +3506,34 @@
         "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L85505",
         "sourceEntry": "anchovy",
         "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "いくら",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=16",
+        "sourceEntry": "いくら",
+        "license": "official terminology (facts)"
+      },
+      {
+        "text": "イクラ",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=16",
+        "sourceEntry": "イクラ",
+        "license": "official terminology (facts)"
+      },
+      {
+        "text": "すじこ",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=16",
+        "sourceEntry": "すじこ",
+        "license": "official terminology (facts)"
+      },
+      {
+        "text": "スジコ",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=16",
+        "sourceEntry": "スジコ",
+        "license": "official terminology (facts)"
       }
     ],
     "regulations": {
@@ -4592,6 +4655,41 @@
         "source": "https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/allergy/files/2024communicationsheet_b.pdf#page=1",
         "sourceEntry": "soybeans",
         "license": "official terminology (facts)"
+      },
+      {
+        "text": "soy beans",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L38457",
+        "sourceEntry": "soya bean",
+        "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "soya beans",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L38457",
+        "sourceEntry": "soya bean",
+        "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "soybean",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L38457",
+        "sourceEntry": "soya bean",
+        "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "soyabean",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L38457",
+        "sourceEntry": "soya bean",
+        "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "soyabeans",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L38457",
+        "sourceEntry": "soya bean",
+        "license": "ODbL-1.0 / DbCL-1.0"
       }
     ],
     "regulations": {
@@ -8121,6 +8219,41 @@
         "source": "https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/allergy/files/2024communicationsheet_b.pdf#page=1",
         "sourceEntry": "nuts",
         "license": "official terminology (facts)"
+      },
+      {
+        "text": "pine nuts",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L71981",
+        "sourceEntry": "pine nuts",
+        "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "pinenuts",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L71981",
+        "sourceEntry": "pine nuts",
+        "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "pine nut kernels",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L71981",
+        "sourceEntry": "pine nuts",
+        "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "pine kernels",
+        "language": "en",
+        "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L71981",
+        "sourceEntry": "pine nuts",
+        "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "pine nut",
+        "language": "en",
+        "source": "https://www.wikidata.org/wiki/Q212933",
+        "sourceEntry": "English label",
+        "license": "CC0-1.0"
       }
     ],
     "regulations": {
@@ -10494,6 +10627,13 @@
         "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L26060",
         "sourceEntry": "wheat semolina",
         "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "こむぎ",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "こむぎ",
+        "license": "official terminology (facts)"
       }
     ],
     "regulations": {
@@ -10694,6 +10834,13 @@
         "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L92473",
         "sourceEntry": "shrimp powder",
         "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "海老",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "海老",
+        "license": "official terminology (facts)"
       }
     ],
     "regulations": {
@@ -10824,6 +10971,27 @@
         "source": "https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt#L91887",
         "sourceEntry": "crab",
         "license": "ODbL-1.0 / DbCL-1.0"
+      },
+      {
+        "text": "蟹",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "蟹",
+        "license": "official terminology (facts)"
+      },
+      {
+        "text": "上海がに",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "上海がに",
+        "license": "official terminology (facts)"
+      },
+      {
+        "text": "マツバガニ",
+        "language": "ja",
+        "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15",
+        "sourceEntry": "マツバガニ",
+        "license": "official terminology (facts)"
       }
     ],
     "regulations": {
