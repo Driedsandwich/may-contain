@@ -66,6 +66,17 @@ describe('contains and language coverage', () => {
     expect(()=>checkIngredients('milk', [])).toThrow();
   });
 });
+describe('official label words',()=>{
+  it.each([['海老','shrimp'],['海老','crustaceans'],['蟹','crab'],['蟹','crustaceans'],['上海がに','crab'],['マツバガニ','crab'],['こむぎ','wheat'],['こむぎ','gluten'],['いくら','fish'],['スジコ','fish']] as const)('原材料名：%s / %s',(word,id)=>{
+    expect(status(`原材料名：食塩、${word}、砂糖`,id)).toBe('contains');
+    expect(status(`原材料名：食塩。同じ工場で${word}を使用しています。`,id)).toBe('may_contain');
+    expect(status(`${word}不使用`,id)).toBe('not_found');
+  });
+  it.each([['soybean','soybeans'],['soybean oil','soybeans'],['soya beans','soybeans'],['pine nut','nuts'],['pinenuts','nuts']] as const)('Ingredients: %s / %s',(word,id)=>{
+    expect(status(`Ingredients: rice, ${word}, salt`,id)).toBe('contains');
+  });
+  it('a new word in a later negated item does not hide the item before it',()=>expect(status('小麦、海老不使用','wheat')).toBe('contains'));
+});
 describe('source and regulatory invariants',()=> {
   it('every target has sourced terms in all eight languages',()=> {
     expect(lexicon).toHaveLength(20);
