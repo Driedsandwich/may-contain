@@ -45,6 +45,16 @@ try {
     throw new Error("Unexpected OCR check states.");
   if (requests.some((request) => request.method !== "GET"))
     throw new Error("Unexpected outbound write request.");
+  const externalPrograms = requests
+    .map((request) => new URL(request.url))
+    .filter(
+      (url) =>
+        url.protocol.startsWith("http") &&
+        url.hostname !== "127.0.0.1" &&
+        /\.(m?js|wasm)$/.test(url.pathname),
+    );
+  if (externalPrograms.length)
+    throw new Error("The photo reader loaded a program from another site.");
   console.log(
     JSON.stringify(
       {

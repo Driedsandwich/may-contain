@@ -613,10 +613,15 @@ export default function App() {
     }
     setBusy("ocr");
     try {
-      const { readIngredientsPhoto } = await import("../src/ocr");
-      const output = await readIngredientsPhoto(file, [
-        inputLanguage as Language,
+      const [{ readIngredientsPhoto }, { readerFiles }] = await Promise.all([
+        import("../src/ocr"),
+        import("./reader-files"),
       ]);
+      const output = await readIngredientsPhoto(
+        file,
+        [inputLanguage as Language],
+        await readerFiles(),
+      );
       if (!output.editableText.trim() || !/\p{L}/u.test(output.editableText)) {
         setError(
           "No readable text was found. Retake a sharp, well-lit photo or paste the ingredients.",
