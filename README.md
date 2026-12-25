@@ -20,7 +20,7 @@ npm run preview  # Preview the production site at /may-contain/
 npm run mcp
 ```
 
-The final command runs a stdio MCP server and waits for a client; it does not open a web page. Dependencies and the lockfile are pinned. `npm run check` builds and tests. `npm run audit:lexicon` re-fetches the two frozen taxonomy sources and verifies 1,561 OFF term records against their exact lines and SHA-256 hashes; 12 government/Wikidata additions were manually checked. No API key is needed. The matcher itself performs no network requests.
+The final command runs a stdio MCP server and waits for a client; it does not open a web page. Dependencies and the lockfile are pinned. `npm run check` builds and tests. `npm run audit:lexicon` re-fetches the two frozen taxonomy sources and verifies 1,570 OFF term records against their exact lines and SHA-256 hashes; 27 government/Wikidata additions were manually checked. No API key is needed. The matcher itself performs no network requests.
 
 ## Web app
 
@@ -135,7 +135,7 @@ After building, configure a compatible MCP client with an absolute path:
   "mcpServers": {
     "allergen-travel": {
       "command": "node",
-      "args": ["/absolute/path/to/allergen-travel-core/dist/mcp/server.js"],
+      "args": ["/absolute/path/to/may-contain/dist/mcp/server.js"],
       "env": { "OFF_USER_AGENT": "YourApp/1.0 (your-project-contact)" }
     }
   }
@@ -172,7 +172,7 @@ Terms are included for English, Japanese, French, German, Spanish, Italian, Kore
 Primary lexical sources:
 
 - Open Food Facts contributors' [allergen taxonomy](https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/allergens.txt) and [food ingredient taxonomy](https://github.com/openfoodfacts/openfoodfacts-server/blob/03c18976a970f4579ba7aa4242ca19e6a09a485a/taxonomies/food/ingredients.txt), frozen at the linked commit. Terms carry exact line anchors. `sources.json` records source SHA-256 values, selected ingredient nodes and exclusions.
-- Exact Korean food terms from the [Tokyo Metropolitan Government multilingual allergy sheet](https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/allergy/files/2024communicationsheet_b.pdf#page=1), and sulphite terms from the [Korean government/MFDS FAQ](https://www.110.go.kr/data/counselView.do?num=B03_668837). Only factual names are transcribed, not the publications or artwork.
+- Exact Korean food terms from the Tokyo Metropolitan Government multilingual allergy sheet (`2024communicationsheet_b.pdf`; its published URL returned HTTP 404 when checked on 2026-12-25), and sulphite terms from the [Korean government/MFDS FAQ](https://www.110.go.kr/data/counselView.do?num=B03_668837). Only factual names are transcribed, not the publications or artwork.
 - Japanese substitute and extended label names (for example 海老, 蟹, こむぎ, いくら) from the [CAA April 2026 handbook](https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_02.pdf#page=15), PDF pages 15-16, and the English label "pine nut" from [Wikidata Q212933](https://www.wikidata.org/wiki/Q212933) (CC0).
 - The Korean lupin genus term from [Wikidata Q156811's structured Korean sitelink](https://www.wikidata.org/wiki/Q156811), under [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing). This botanical term has limited practical coverage of retail labels.
 
@@ -199,7 +199,7 @@ The v2 read/search endpoints are used to retain the requested `allergens_tags`/`
 
 Original TypeScript code and tests: **MIT**, see `LICENSE`. Lexical/database material is separate: see `DATA_LICENSE.md`.
 
-The distributed web app emits `THIRD_PARTY_NOTICES.txt` on every build through the Vite plugin in `scripts/third-party-notices.mjs`. It lists the packages actually bundled into the site with their license texts; the Inter font license is in `public/INTER-LICENSE.txt`. The OCR worker, engine and language data are downloaded by tesseract.js at run time and are not redistributed by this site.
+The distributed web app emits `THIRD_PARTY_NOTICES.txt` on every build through the Vite plugin in `scripts/third-party-notices.mjs`. It lists the packages actually bundled into the site with their license texts; the Inter font license is in `public/INTER-LICENSE.txt`. The web app serves its own copies of the OCR worker and engine (`web/reader-files.ts`), and the worker's license notices are published as `TESSERACT_WORKER_LICENSE.txt`. Only the language models are downloaded at run time, and this site does not redistribute them.
 
 The [official OFF licensing guide](https://openfoodfacts.github.io/openfoodfacts-server/api/tutorials/license-be-on-the-legal-side/) identifies the database as “Open Database License”, its individual contents as “Database Contents License”, and product images as “Creative Commons Attribution ShareAlike”. The linked versions are **ODbL 1.0**, **DbCL 1.0**, and **CC BY-SA 3.0**, respectively. The derived OFF lexical database is distributed under ODbL 1.0 / DbCL 1.0, not MIT. Retain attribution to Open Food Facts contributors; public use/distribution of a derived database may trigger share-alike and access obligations. No product photos or evaluated product records are distributed here. If a later UI displays OFF images, retain image attribution and CC BY-SA terms and consider underlying packaging artwork rights.
 
@@ -209,8 +209,8 @@ The [official OFF licensing guide](https://openfoodfacts.github.io/openfoodfacts
 
 Run `npm run eval` for a fresh, throttled sample of up to approximately 100 unique OFF products across eight language quotas. This is an explicit network operation. It writes aggregate `eval/RESULTS.md` and `eval/metrics.json`; product-level responses exist only in `eval/.tmp/` and are removed in `finally`. These temporary directories are ignored and excluded from packaging. An abrupt OS kill can leave a temporary directory; delete `eval/.tmp/` before sharing.
 
-The included run measured **90 unique products across 7 languages**: en 20, ja 10, fr 20, de 15, es 10, it 10, ko 5. Chinese retrieval returned HTTP 503 twice and contributed 0 products. See [the measured results](eval/RESULTS.md) for request failures, per-allergen precision/recall and language differences. **57 Vitest tests passed**, including an official-client MCP stdio integration test; TypeScript compilation passed. Six subtype/Japan-specific IDs have no reliable separate standard OFF reference labels and are explicitly unscored. The other 14 are compared by exact reference tag; `contains` alone is positive. Zero-denominator scores are N/A. Do not interpret N/A as perfect performance.
+The included run measured **90 unique products across 7 languages**: en 20, ja 10, fr 20, de 15, es 10, it 10, ko 5. Chinese retrieval returned HTTP 503 twice and contributed 0 products. See [the measured results](eval/RESULTS.md) for request failures, per-allergen precision/recall and language differences. The Pages workflow runs the Vitest suite (`npm test`, which includes an official-client MCP stdio integration test) and the build with TypeScript compilation before each deployment. Six subtype/Japan-specific IDs have no reliable separate standard OFF reference labels and are explicitly unscored. The other 14 are compared by exact reference tag; `contains` alone is positive. Zero-denominator scores are N/A. Do not interpret N/A as perfect performance.
 
-`allergens_tags` are community-entered or derived and may be wrong. Shared taxonomy sources make this a weak, non-independent agreement check. Top-scanned products with nonempty reference tags are a biased convenience sample, not evidence of performance in a country or a clinical setting. OCR is excluded from this evaluation.
+`allergens_tags` are community-entered or derived and may be wrong. Shared taxonomy sources make this a weak, non-independent agreement check. In the included run the matcher also did not report `contains` for some reference tags, more often on Japanese and English labels than on French or German ones (see [the measured results](eval/RESULTS.md)). Top-scanned products with nonempty reference tags are a biased convenience sample, not evidence of performance in a country or a clinical setting. OCR is excluded from this evaluation.
 
 Other limitations: exact lexicon coverage; compound-word ambiguity (for example, plant-based "butter" or "cream"); ambiguous labels and botanical terms; CJK substrings; unsupported sentence structures and negation scope; outdated products, country-specific recipes and packaging; unlisted allergens and undeclared cross-contact. Legal thresholds, processing exceptions, protein content, dose, severity and actual contamination cannot be inferred. OCR can omit whole lines or misread characters. Photos must be reviewed by a person. Authentication, server-side allergy profiles and clinical validation are not included (the web app's optional allergen list stays in the browser's local storage).
